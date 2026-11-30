@@ -1,0 +1,13 @@
+(()=>{const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const fb=p=>p.replace(/\.[^.]+$/,'.svg');$$('img[data-img]').forEach(i=>{const p=IMAGES[i.dataset.img];i.onerror=()=>{i.onerror=null;i.src=fb(p)};i.src=p});
+const nb=$('.burger'),nl=$('.nav ul');nb.addEventListener('click',()=>{const o=nl.classList.toggle('open');nb.setAttribute('aria-expanded',o)});
+const up=$('#up');addEventListener('scroll',()=>up.classList.toggle('show',scrollY>600),{passive:true});up.addEventListener('click',()=>scrollTo({top:0}));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
+$$('.filters button').forEach(b=>b.addEventListener('click',()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.tile').forEach(t=>t.classList.toggle('hide',b.dataset.f!=='all'&&t.dataset.c!==b.dataset.f))}));
+const lb=$('#lb');if(lb){const box=$('.in',lb);let last;const close=()=>{lb.classList.remove('open');last&&last.focus()};
+$$('.tile').forEach(t=>t.addEventListener('click',()=>{last=t;const im=$('img',t);box.innerHTML=(im?`<img src="${im.src}" alt="${im.alt}">`:'')+`<p>${$('small',t).textContent}${im?'':' (placeholder: add your photo)'}</p>`;lb.classList.add('open');$('button',lb).focus()}));
+$('button',lb).addEventListener('click',close);lb.addEventListener('click',e=>{if(e.target===lb)close()});addEventListener('keydown',e=>e.key==='Escape'&&close())}
+const pb=$('.play');if(pb)pb.addEventListener('click',()=>{const v=document.createElement('video');v.controls=v.autoplay=true;v.playsInline=true;v.poster=$('img',pb.parentElement).src;v.innerHTML='<source src="'+VIDEO.src+'" type="video/mp4">';pb.parentElement.replaceChildren(v)});
+const f=$('#inq');if(f)f.addEventListener('submit',async e=>{e.preventDefault();const st=$('#st'),d=new FormData(f),wa=()=>'https://wa.me/966544612978?text='+encodeURIComponent(`Hello, I'm ${d.get('name')}. Interested in: ${d.get('item')}. ${d.get('msg')} (Phone: ${d.get('phone')}, Email: ${d.get('email')})`);
+if(f.action.includes('YOUR_FORM_ID')){st.innerHTML='Form service not connected yet. <a href="'+wa()+'" target="_blank" rel="noopener">Send this enquiry on WhatsApp instead</a>.';return}
+st.textContent='Sending...';try{const r=await fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();st.textContent='Thank you. We received your enquiry and will reply soon.'}catch{st.innerHTML='Could not send. <a href="'+wa()+'" target="_blank" rel="noopener">Send on WhatsApp instead</a>.'}});})();
